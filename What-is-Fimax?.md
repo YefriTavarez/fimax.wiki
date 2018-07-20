@@ -1,2 +1,0 @@
-![Home](https://image.ibb.co/d7FVQT/screencapture_67_205_162_73_desk_2018_06_20_17_28_42.png)
-Fimax is a application for Loan Management for your Employees, or wether your company just do Loans for the living. Fimax will let you manage almost any kind of Loans in the same platform since Fimax integrates and requires ERPNext running on the server. For more info about how to install ERPNext visit [ERPNext Repo](https://github.com/frappe/erpnext). Now all your customers, suppliers and employees will share the same system. 
