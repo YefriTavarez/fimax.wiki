@@ -21,6 +21,34 @@ Long functions are hard to read and debug, and 10 lines is usually a good point 
 
 The ERPNext and Frappe Project uses tabs (I know and we are sorry, but its too much effort to change it now and we don't want to lose the history). The indentation must be consistent whether you are writing Javascript or Python. Multi-line strings or expressions must also be consistently indented, not hanging like a bee hive at the end of the line. We just think the code looks a lot more stable that way.
 
+### Order your JavaScript handlers
+Place above standard form handlers like `onload`, `refresh`, `validate`, etc.
+Then your handlers like `validate_tax_amount`, `fetch_customers_from_server`, etc. go in the middle of the script.
+And finally the form field's handlers. For example, if you're in the Sales Invoice and want to add handler for the `customer` field, that should go the bottom.
+
+```js
+frappe.ui.form.on("Sales Invoice", {
+  "setup": function(frm) {
+    // todo
+  },
+  "onload": function(frm) {
+    // todo
+  },
+  "validate": function(frm) {
+    // todo
+  },
+  "validate_tax_amount": function(frm) {
+    // todo
+  },
+  "fetch_customers_from_server": function(frm) {
+    // todo
+  },
+  "customer": function(frm) {
+    // todo
+  }
+});
+```
+
 This is wrong:
 
 ```py
@@ -31,11 +59,11 @@ frappe.db.sql("""select item_name, description, default_warehouse from tabItem
 This is better:
 
 ```py
-frappe.db.sql("""select 
+frappe.db.sql("""SELECT 
         item_name, description, default_warehouse 
-    from
+    FROM
         tabItem 
-    where
+    WHERE
         disabled = 0""")              
 ```
 
@@ -51,14 +79,14 @@ Code must be easy to read, so don't try clubbing multiple conditions in one line
 ### Function sequence
 
 If you have multiple functions in a file, the **calling** function should be on the top and the **called** functions should be below. Check the example below:
-  ```
-  def fa():
-    fb()
-    fc()
+```py
+def fa():
+  fb()
+  fc()
 
-  def fb():
-    pass
+def fb():
+  pass
 
-  def fc():
-    pass
-  ```
+def fc():
+  pass
+```
