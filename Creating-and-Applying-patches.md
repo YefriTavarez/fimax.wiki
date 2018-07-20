@@ -20,12 +20,12 @@ To add a data migration to your code, you will have to write an execute function
 It is recommended to make a file with a patch number and name in its path and add it to a patches package (directory) in your app. You can then add a line with dotted path to the patch module to patches.txt.
 
 The directory structure followed in Frappe is as below
-
+```
 frappe
 └── patches
     └── 4_0
         └── my_awesome_patch.py
-
+```
 The patch can be added to patches.txt by adding a line like
 
 `frappe.patches.4_0.my_awesome_patch`
