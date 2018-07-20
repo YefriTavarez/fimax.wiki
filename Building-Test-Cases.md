@@ -49,7 +49,8 @@ Example:
 import sys
 import unittest
 
-from hr.doctype.leave_application.leave_application import test_records, LeaveDayBlockedError
+from hr.doctype.leave_application.leave_application 
+	import test_records, LeaveDayBlockedError
 
 class TestLeaveApplication(unittest.TestCase):
 	def setUp(self):
