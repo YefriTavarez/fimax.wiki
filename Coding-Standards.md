@@ -51,14 +51,14 @@ frappe.ui.form.on("Sales Invoice", {
 
 This is wrong:
 
-```py
+```sql
 frappe.db.sql("""select item_name, description, default_warehouse from tabItem 
                                     where disabled = 0""")              
 ```
 
 This is better:
 
-```py
+```sql
 frappe.db.sql("""SELECT 
         item_name, description, default_warehouse 
     FROM
